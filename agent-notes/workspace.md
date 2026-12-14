@@ -1,0 +1,6 @@
+- Scope: current workspace only. Check target repo root before Git operations.
+- List notes and scripts → `rg --files --hidden agent-notes`
+- Search content → `rg -n -F -- '<term>' agent-notes` (exit 1 = no match)
+- Codex model lookup → compare context_window and max_context_window in ~/.codex/models_cache.json with model_context_window in ~/.codex/config.toml to distinguish defaults from local overrides.
+- Verify a live Codex context change using the current thread’s latest token_count payload.info.model_context_window under ~/.codex/sessions. Compare against the configured window times effective_context_window_percent / 100. A config edit alone did not update the loaded thread.
+- Codex history for this project → `grep -l '"cwd":"/Users/curious/code/temp' -r ~/.codex/sessions`. 2026-12-13/14: main 01a26fd4 (+ continuation _01a27006), side Q&A forks 01a26fd9, 01a26fe4, 01a27052. Messages = jq select(.type=="response_item" and .payload.type=="message").

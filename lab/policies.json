@@ -1,0 +1,20 @@
+[
+  {
+    "id": "amf-create-sm-context",
+    "source_type": "AMF",
+    "target_type": "SMF",
+    "service": "nsmf-pdusession",
+    "method": "POST",
+    "path": "/nsmf-pdusession/v1/sm-contexts",
+    "effect": "allow"
+  },
+  {
+    "id": "amf-modify-sm-context",
+    "source_type": "AMF",
+    "target_type": "SMF",
+    "service": "nsmf-pdusession",
+    "method": "POST",
+    "path": "/nsmf-pdusession/v1/sm-contexts/{ref}/modify",
+    "effect": "allow"
+  }
+]

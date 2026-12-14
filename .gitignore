@@ -1,0 +1,17 @@
+.DS_Store
+.sync-backups/
+
+/bin/
+UERANSIM/
+
+*.pcap
+*.pcapng
+*.log
+*.db
+*.sqlite3*
+pki/generated/
+*.key
+*.pem
+*.crt
+/PacketRusher/
+/runs/
