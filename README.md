@@ -2,9 +2,9 @@
 
 **Balancing Security, Mobility and Availability**
 
-## Open5GS 零信任 SBI 實驗
+## Open5GS Zero Trust SBI 實驗
 
-以下指令適用於已部署 Go 版的 Linux 實驗主機。每次執行會在獨立網路命名空間啟動一組實驗，完成後自動關閉。
+以下指令適用於已部署 Go 版的 Linux 實驗主機。每次執行會在獨立 network namespace 啟動一組實驗，完成後自動關閉。
 
 ```bash
 ssh dd@100.100.200.103
@@ -16,7 +16,7 @@ bash scripts/lab.sh revoked
 
 [部署與實驗限制](agent-notes/deployment.md) ｜ [授權規則](lab/policies.json) ｜ [原始討論](https://chatgpt.com/share/6b1d015e-71c0-83ee-a7b3-dd8b56c285f9)
 
-保護組使用現有 Open5GS v2.4.9 的二進位檔另外啟動核心網路。AMF 專用代理透過 mTLS 呼叫 Go PEP，PEP 每次詢問 Go PDP，再由 SCP 轉送到 SMF。僅涵蓋 AMF 建立與修改 SM Context。原主機常駐服務仍採用原始設定。
+Protected 使用現有 Open5GS v2.4.9 的二進位檔另外啟動 5GC。AMF Bridge 透過 mTLS 呼叫 Go PEP，PEP 每次詢問 Go PDP，再由 SCP 轉送到 SMF。僅涵蓋 AMF 建立與修改 SM Context。原主機常駐服務仍採用原始設定。
 
 ## 程式架構
 
@@ -54,6 +54,6 @@ bash scripts/smoke_test.sh
 
 ## Final project
 
-[研究報告](docs/00-overview.md) ｜ [靜態實驗](results/stationary.csv) ｜ [切換與故障](results/matrix.csv) ｜ [逐次切換](results/events.csv)
+[研究報告](docs/00-overview.md) ｜ [Stationary Tests](results/stationary.csv) ｜ [Handover and PDP Resilience](results/matrix.csv) ｜ [Handover Events](results/events.csv)
 
 在上述 Linux 實驗目錄執行 `bash scripts/research.sh`。需已安裝 Open5GS、UERANSIM、jq 與 [部署筆記](agent-notes/deployment.md) 所列工具。腳本準備 PacketRusher v2.0.0，建置、驗證、依序跑三批實驗並輸出到新的 `runs/study-*/csv/`。請勿並行跑效能測試。同步只包含原始碼、實驗設定及 README。研究報告及 agent 筆記保留在工作區。

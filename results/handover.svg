@@ -1,22 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 405" role="img" aria-labelledby="title desc">
-<title id="title">Xn 換手後，封包究竟送到哪裡？</title>
-<desc id="desc">主 PDP 復原後約一秒，逐次查詢組舊站新增 204 包，新站 0 包。快取與備援組則全送到新站。</desc>
+<title id="title">Where did downlink packets go after the Xn Handover attempt?</title>
+<desc id="desc">After the primary PDP recovered, Per-request sent 204 packets to the source gNB. Lease and Standby sent all packets to the target gNB.</desc>
 <rect width="980" height="405" fill="#f5f8fb" rx="16"/>
 <g font-family="system-ui,sans-serif" fill="#142d42">
-<text x="40" y="50" font-size="27" font-weight="700">Xn 換手後，封包究竟送到哪裡？</text>
-<text x="40" y="83" font-size="17">停止主 PDP 時觸發換手，主 PDP 恢復後再觀察約 1 秒。三組皆顯示目標站 000009。</text>
+<text x="40" y="50" font-size="25" font-weight="700">Where did downlink packets go after the Xn Handover attempt?</text>
+<text x="40" y="83" font-size="17">The primary PDP was offline during Handover. All three runs reported target gNB 000009.</text>
 <g font-size="17" fill="#466079">
-<text x="40" y="140">決策方式</text><text x="196" y="140">UE ready</text>
-<text x="525" y="140" text-anchor="end">舊站　000008</text><text x="565" y="140">新站　000009</text>
+<text x="40" y="140">Strategy</text><text x="196" y="140">UE ready</text>
+<text x="525" y="140" text-anchor="end">Source gNB 000008</text><text x="565" y="140">Target gNB 000009</text>
 </g>
 <path d="M40 155H940M40 338H940M545 155V338" stroke="#bdcbd8"/>
 <g font-size="20" font-weight="600">
-<text x="40" y="196">逐次查詢</text><text x="40" y="257">2 秒快取</text><text x="40" y="318">備援查詢</text>
+<text x="40" y="196">Per-request</text><text x="40" y="257">2 s Lease</text><text x="40" y="318">Standby</text>
 <g fill="#a34216"><text x="196" y="196">false</text><rect x="341" y="172" height="32" width="204" rx="4"/></g>
 <g fill="#00736c"><text x="196" y="257">true</text><text x="196" y="318">true</text>
 <rect x="545" y="233" height="32" width="205" rx="4"/><rect x="545" y="294" height="32" width="204" rx="4"/></g>
 <g fill="white"><text x="363" y="195">204</text><text x="687" y="256">205</text><text x="687" y="317">204</text></g>
 <text x="565" y="195">0</text><text x="512" y="256">0</text><text x="512" y="317">0</text>
 </g>
-<text x="40" y="377" font-size="16" fill="#466079">單位為核心網出口下行 GTP-U 封包數。資料取自 n3.csv 第二輪 JSON 複驗，計算 end 與 restored 的差值。</text>
+<text x="40" y="377" font-size="16" fill="#466079">Downlink GTP-U packets in the first second after recovery. Source: n3.csv, JSON run 2, end minus restored.</text>
 </g></svg>

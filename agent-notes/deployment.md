@@ -17,11 +17,11 @@ flowchart LR
 
 SMF 在實驗設定以 127.0.0.31 向 NRF 宣告服務。舊版 AMF 使用 h2c，因此由專用 Bridge 保管 amf-001 憑證，PEP 在 127.0.0.30 驗證 CA 和 URI SAN。PEP 重設 SCP 的目標標頭，固定送往 127.0.0.4。政策允許 POST 建立及修改數字編號的 SM Context，其他操作預設拒絕。線上查詢時撤銷對下一次授權生效，不會主動拆除既有連線。
 
-實驗以網路命名空間及 iptables owner 限制入口。使用 AMF 的 UID 直接連 SMF 和 SCP 均受阻。信任邊界包含主機管理者、root 程序及 Bridge。憑證代表代理保管的 AMF 身分。其他 NF 路徑、完整生命週期與端到端加密不在本次驗證範圍。
+實驗以 network namespace 及 iptables owner 限制入口。使用 AMF 的 UID 直接連 SMF 和 SCP 均受阻。Trust Boundary 包含主機管理者、root 程序及 Bridge。憑證代表代理保管的 AMF 身分。其他 NF 路徑、完整生命週期與端到端加密不在本次驗證範圍。
 
 ## 操作與回復
 
-在遠端 ~/workspace 執行 README 的指令。lab.sh 需要 sudo、Linux netns、SCTP、TUN、iptables、mongo、mongod、OpenSSL 和 curl。每次印出的 /tmp/ztlab.* 目錄含 root 可讀的 ue.log、gnb.log、各 NF 的 .out，以及保護組的 pep.log 和 audit.sqlite3。這些是暫存檔。可用 sudo tail 查看指定檔案。實驗結束即停止子程序並釋放命名空間，原 systemd 和訂戶庫無須切換。請勿直接執行 lab/inside.sh。
+在遠端 ~/workspace 執行 README 的指令。lab.sh 需要 sudo、Linux netns、SCTP、TUN、iptables、mongo、mongod、OpenSSL 和 curl。每次印出的 /tmp/ztlab.* 目錄含 root 可讀的 ue.log、gnb.log、各 NF 的 .out，以及 Protected 的 pep.log 和 audit.sqlite3。這些是暫存檔。可用 sudo tail 查看指定檔案。實驗結束即停止子程序並釋放命名空間，原 systemd 和訂戶庫無須切換。請勿直接執行 lab/inside.sh。
 
 獨立的 `scripts/smoke_test.sh` 使用模擬後端檢查 201、403、停權、復權和 PDP 離線時的 503。真實 revoked 組在 UE 啟動前呼叫管理 API，檢查 SQLite 原因和建立請求被拒，隨後結束。
 
