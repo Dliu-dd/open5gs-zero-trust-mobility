@@ -7,7 +7,6 @@
 以下指令適用於已部署 Go 版的 Linux 實驗主機。每次執行會在獨立 network namespace 啟動一組實驗，完成後自動關閉。
 
 ```bash
-ssh dd@100.100.200.103
 cd ~/workspace
 bash scripts/lab.sh baseline
 bash scripts/lab.sh protected
